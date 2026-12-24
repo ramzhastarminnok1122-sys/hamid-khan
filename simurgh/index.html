@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d0b1a" />
+    <meta name="description" content="سیمرغ افسانه‌ای — بازی ۲بعدی سریع و ایرانی؛ همه‌چیز با کد ساخته شده است" />
+    <title>سیمرغ افسانه‌ای 🦅</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="wrap">
+      <canvas id="game"></canvas>
+
+      <div id="hud">
+        <div class="hud-row">
+          <div class="hud-box">🏆 <span id="hud-score">۰</span></div>
+          <div class="hud-box" id="hud-wave">موج ۱</div>
+          <div class="hud-box">رکورد: <span id="hud-best">۰</span></div>
+        </div>
+        <div class="hud-row">
+          <div class="hud-box" id="hud-lives">❤️❤️❤️</div>
+          <div class="hud-box" id="hud-bombs">💣 ۱</div>
+        </div>
+        <div class="hud-row">
+          <div class="hud-box buffs" id="hud-buffs"></div>
+          <div class="hud-box combo" id="hud-combo"></div>
+        </div>
+      </div>
+
+      <div id="overlay"></div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

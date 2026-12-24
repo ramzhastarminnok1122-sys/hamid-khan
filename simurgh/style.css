@@ -1,0 +1,164 @@
+/* ─── سیمرغ افسانه‌ای — رابط کاربری ایرانی با CSS خالص ─── */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  background: #05040d;
+  overflow: hidden;
+  touch-action: none;
+  font-family: Vazirmatn, 'Segoe UI', Tahoma, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#wrap {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 20% 10%, #14213d55, transparent 50%),
+    radial-gradient(ellipse at 80% 90%, #7a3b6e33, transparent 50%),
+    #05040d;
+}
+
+canvas {
+  display: block;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 100vw;
+  aspect-ratio: 480 / 720;
+  border-radius: 12px;
+  box-shadow: 0 0 60px rgba(255, 160, 90, 0.15), 0 0 120px rgba(42, 165, 160, 0.1);
+  background: #0d0b1a;
+}
+
+@media (max-aspect-ratio: 480/720) {
+  canvas { width: 100vw; height: auto; }
+}
+
+/* ─── HUD ─── */
+#hud {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(94vw, 460px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+#hud.visible { opacity: 1; }
+
+.hud-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+.hud-box {
+  background: rgba(8, 8, 22, 0.55);
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  border-radius: 10px;
+  padding: 3px 12px;
+  color: #ffe9c4;
+  font-size: 14px;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+  text-shadow: 0 0 8px rgba(255, 180, 90, 0.6);
+  white-space: nowrap;
+}
+.hud-box.combo { color: #ff8a4c; text-shadow: 0 0 10px rgba(255, 138, 76, 0.8); }
+.hud-box.buffs { color: #7ce8dd; text-shadow: 0 0 10px rgba(124, 232, 221, 0.8); min-width: 0; }
+
+/* ─── صفحه‌های منو ─── */
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+#overlay.visible { opacity: 1; pointer-events: auto; }
+
+.panel {
+  text-align: center;
+  padding: 28px 30px;
+  border-radius: 18px;
+  background: rgba(10, 9, 26, 0.82);
+  border: 1px solid rgba(255, 209, 102, 0.4);
+  box-shadow: 0 0 50px rgba(255, 160, 90, 0.2), inset 0 0 30px rgba(42, 165, 160, 0.08);
+  backdrop-filter: blur(8px);
+  max-width: min(88vw, 420px);
+}
+
+.title {
+  font-size: clamp(30px, 8vw, 44px);
+  font-weight: 800;
+  background: linear-gradient(180deg, #ffe9c4, #ffb347 60%, #e0563e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 14px rgba(255, 160, 90, 0.5));
+  margin-bottom: 6px;
+}
+.title.small { font-size: clamp(24px, 6vw, 34px); }
+
+.subtitle {
+  color: #b8a98a;
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+.controls-guide {
+  color: #d8c9a8;
+  font-size: 13px;
+  line-height: 2;
+  margin-bottom: 20px;
+}
+.key {
+  display: inline-block;
+  background: rgba(255, 209, 102, 0.12);
+  border: 1px solid rgba(255, 209, 102, 0.4);
+  border-radius: 6px;
+  padding: 0 8px;
+  color: #ffd166;
+  font-weight: 700;
+  direction: ltr;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 12px 24px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  color: #1a1026;
+  background: linear-gradient(180deg, #ffd166, #ff8a4c);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255, 160, 90, 0.4);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 0 30px rgba(255, 160, 90, 0.7); }
+.btn:active { transform: scale(0.97); }
+.btn.ghost {
+  background: transparent;
+  color: #ffd166;
+  border: 1px solid rgba(255, 209, 102, 0.5);
+  box-shadow: none;
+}
+
+.score-line { color: #ffe9c4; font-size: 20px; margin: 8px 0; }
+.score-line b { color: #ffd166; font-size: 26px; }
+.best-line { color: #7ce8dd; font-size: 15px; margin: 6px 0; }
+.wave-line { color: #b8a98a; font-size: 14px; margin-bottom: 14px; }
