@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#050816" />
+    <meta name="description" content="نئون استرایک — بازی ۲بعدی سریع فضایی. همه‌ی گرافیک و صداها فقط با کد ساخته شده‌اند." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 L19 20 L12 16 L5 20 Z' fill='%2322d3ee'/%3E%3C/svg%3E" />
+    <title>نئون استرایک | NEON STRIKE</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="stage">
+      <div class="frame">
+        <!-- نوار اطلاعات بالای بازی -->
+        <div class="hud" dir="ltr">
+          <div class="hud-box">
+            <span class="hud-label">SCORE</span>
+            <span id="hud-score" class="hud-value">۰</span>
+          </div>
+          <div class="hud-box">
+            <span class="hud-label">WAVE</span>
+            <span id="hud-wave" class="hud-value">۱</span>
+          </div>
+          <div class="hud-box">
+            <span class="hud-label">LIVES</span>
+            <span id="hud-lives" class="hud-value">❤️❤️❤️</span>
+          </div>
+          <button id="mute-btn" class="icon-btn" title="صدا (M)">🔊</button>
+        </div>
+
+        <div class="hud-sub" dir="ltr">
+          <span id="hud-combo" class="combo"></span>
+          <span id="hud-power" class="power"></span>
+        </div>
+
+        <!-- نوار جان باس -->
+        <div id="hud-boss" class="boss-bar hidden" dir="ltr">
+          <span class="boss-name">⚠️ BOSS</span>
+          <div class="boss-track"><div id="boss-bar"></div></div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="game" width="480" height="720"></canvas>
+          <div id="toast" class="toast"></div>
+
+          <!-- منوی شروع -->
+          <section id="menu" class="overlay">
+            <h1 class="logo">NEON<span>STRIKE</span></h1>
+            <p class="logo-fa">نئون استرایک — بازی فضایی ۲بعدی</p>
+            <p class="tagline">همه‌ی گرافیک، مدل‌ها و صداها فقط با کد ساخته شده‌اند؛ بدون هیچ فایل عکس یا صدا 🚀</p>
+            <button id="play-btn" class="btn">▶ شروع بازی</button>
+            <div class="help">
+              <p>🕹️ حرکت: کلیدهای جهت‌دار / WASD یا کشیدن با انگشت و ماوس</p>
+              <p>🔫 شلیک: خودکار — فقط حرکت کن و از گلوله‌ها فرار کن!</p>
+              <p>⏸️ توقف: P &nbsp;•&nbsp; 🔊 بی‌صدا: M</p>
+              <p>✨ پاورآپ‌ها: شلیک سریع، سه‌تایی، سپر، بمب و جان اضافه</p>
+              <p>👹 هر ۵ موج یک باس غول‌پیکر می‌آید!</p>
+            </div>
+            <p class="high">🏆 رکورد: <span id="menu-high">۰</span></p>
+          </section>
+
+          <!-- توقف -->
+          <section id="pause" class="overlay hidden">
+            <h2 class="logo small">PAUSED</h2>
+            <p class="logo-fa">بازی متوقف شد</p>
+            <button id="resume-btn" class="btn">▶ ادامه</button>
+          </section>
+
+          <!-- پایان بازی -->
+          <section id="gameover" class="overlay hidden">
+            <h2 class="logo small red">GAME OVER</h2>
+            <p class="logo-fa">سفینه‌ات نابود شد!</p>
+            <div class="stats">
+              <div><span>امتیاز</span><strong id="final-score">۰</strong></div>
+              <div><span>موج</span><strong id="final-wave">۱</strong></div>
+              <div><span>رکورد</span><strong id="final-high">۰</strong></div>
+            </div>
+            <button id="retry-btn" class="btn">↻ بازی دوباره</button>
+          </section>
+        </div>
+
+        <p class="foot" dir="ltr">NEON STRIKE • 100% CODE • CANVAS 2D • WEB AUDIO</p>
+      </div>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
