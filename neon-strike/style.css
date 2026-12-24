@@ -1,0 +1,219 @@
+/* style.css — ظاهر نئونی بازی (همه با CSS، بدون هیچ عکس) */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --cyan: #22d3ee;
+  --pink: #ff2d95;
+  --bg: #050816;
+}
+
+html, body { height: 100%; }
+
+body {
+  font-family: Tahoma, "Vazirmatn", system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(88, 28, 135, .35), transparent 60%),
+    radial-gradient(ellipse 70% 45% at 85% 100%, rgba(14, 116, 144, .3), transparent 60%),
+    var(--bg);
+  color: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.stage { width: 100%; display: flex; justify-content: center; }
+
+.frame {
+  width: min(480px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ── HUD ── */
+.hud {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.hud-box {
+  flex: 1;
+  background: rgba(15, 23, 42, .8);
+  border: 1px solid rgba(34, 211, 238, .35);
+  border-radius: 12px;
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 0 14px rgba(34, 211, 238, .12) inset;
+}
+.hud-label { font-size: 10px; letter-spacing: 2px; color: #7dd3fc; font-weight: 700; }
+.hud-value { font-size: 17px; font-weight: 800; color: #fff; min-height: 22px; }
+.icon-btn {
+  background: rgba(15, 23, 42, .8);
+  border: 1px solid rgba(34, 211, 238, .35);
+  border-radius: 12px;
+  width: 46px;
+  font-size: 18px;
+  cursor: pointer;
+  color: #fff;
+}
+.icon-btn:hover { background: rgba(34, 211, 238, .15); }
+
+.hud-sub {
+  display: flex;
+  justify-content: space-between;
+  min-height: 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.combo { color: #facc15; text-shadow: 0 0 10px rgba(250, 204, 21, .6); }
+.power { color: #4ade80; }
+
+.boss-bar { display: flex; align-items: center; gap: 8px; }
+.boss-name { font-size: 12px; font-weight: 800; color: #f0abfc; letter-spacing: 1px; }
+.boss-track {
+  flex: 1; height: 12px;
+  background: rgba(255, 255, 255, .1);
+  border: 1px solid rgba(240, 171, 252, .5);
+  border-radius: 99px;
+  overflow: hidden;
+}
+#boss-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #ff2d95, #a855f7);
+  box-shadow: 0 0 12px #ff2d95;
+  transition: width .15s linear;
+}
+
+/* ── کانوس ── */
+.canvas-wrap {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(34, 211, 238, .4);
+  box-shadow: 0 0 30px rgba(34, 211, 238, .18), 0 20px 60px rgba(0, 0, 0, .6);
+  background: #050816;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 480 / 720;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* ── پیام وسط صفحه ── */
+.toast {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translate(-50%, -10px) scale(.9);
+  font-size: 22px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 18px var(--cyan), 0 0 40px var(--pink);
+  opacity: 0;
+  pointer-events: none;
+  transition: all .25s ease;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+
+/* ── منوها ── */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at center, rgba(5, 8, 22, .55), rgba(5, 8, 22, .88));
+  backdrop-filter: blur(2px);
+  z-index: 5;
+}
+.hidden { display: none !important; }
+
+.logo {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #fff;
+  line-height: 1;
+  text-shadow: 0 0 12px var(--cyan), 0 0 34px var(--cyan), 0 0 70px rgba(34, 211, 238, .5);
+}
+.logo span {
+  display: block;
+  color: var(--pink);
+  text-shadow: 0 0 12px var(--pink), 0 0 34px var(--pink), 0 0 70px rgba(255, 45, 149, .5);
+}
+.logo.small { font-size: 40px; }
+.logo.red { text-shadow: 0 0 12px #ef4444, 0 0 34px #ef4444; }
+
+.logo-fa { font-size: 18px; font-weight: 700; color: #a5f3fc; }
+.tagline { font-size: 13px; color: #94a3b8; max-width: 340px; line-height: 1.8; }
+
+.btn {
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 900;
+  color: #04121a;
+  background: linear-gradient(135deg, var(--cyan), #67e8f9);
+  border: none;
+  border-radius: 99px;
+  padding: 13px 38px;
+  cursor: pointer;
+  box-shadow: 0 0 22px rgba(34, 211, 238, .55);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover { transform: scale(1.05); box-shadow: 0 0 32px rgba(34, 211, 238, .8); }
+.btn:active { transform: scale(.97); }
+
+.help {
+  font-size: 13px;
+  line-height: 2;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, .6);
+  border: 1px solid rgba(148, 163, 184, .2);
+  border-radius: 14px;
+  padding: 10px 18px;
+}
+.high { font-size: 15px; font-weight: 700; color: #facc15; }
+
+.stats {
+  display: flex;
+  gap: 12px;
+}
+.stats div {
+  background: rgba(15, 23, 42, .75);
+  border: 1px solid rgba(34, 211, 238, .3);
+  border-radius: 14px;
+  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.stats span { font-size: 12px; color: #94a3b8; }
+.stats strong { font-size: 20px; color: #fff; }
+
+.foot {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #475569;
+  font-weight: 700;
+}
+
+@media (max-height: 760px) {
+  .logo { font-size: 38px; }
+  .help { display: none; }
+}
