@@ -8,7 +8,7 @@ const TAU_ := TAU
 
 # چرخه‌ی شبانه‌روز بر اساس شماره‌ی موج (هر ۲ موج یک پالت)
 # [بالای آسمان، میانه، افق، کوه دور، کوه میانی، تپه‌ی نزدیک، زمین، درخشش، میزان ستاره]
-const PALETTES := [
+const PALETTES: Array = [
 	{"sky": [Color("1a1a4e"), Color("7a3b6e"), Color("ff9a56")],
 	 "mount": [Color("2a2350"), Color("1e1a3c"), Color("14122a")],
 	 "ground": Color("0d0b1a"), "glow": Color("ffb347"), "stars": 0.3},   # غروب
@@ -23,14 +23,14 @@ const PALETTES := [
 	 "ground": Color("3a3122"), "glow": Color("fff2c4"), "stars": 0.0},   # روز کویری
 ]
 
-var scroll := 0.0
-var time := 0.0
-var wave := 1
+var scroll = 0.0
+var time = 0.0
+var wave = 1
 var stars: Array = []
 var clouds: Array = []
 var meteors: Array = []
 var mountain_maps: Array = []
-var _rng := RandomNumberGenerator.new()
+var _rng = RandomNumberGenerator.new()
 
 
 func _ready() -> void:
@@ -66,10 +66,10 @@ func _process(delta: float) -> void:
 
 
 func _palette() -> Dictionary:
-	var phase := float((wave - 1) % 8) / 2.0
-	var i := int(phase) % PALETTES.size()
-	var j := (i + 1) % PALETTES.size()
-	var t := phase - floorf(phase)
+	var phase = float((wave - 1) % 8) / 2.0
+	var i = int(phase) % PALETTES.size()
+	var j = (i + 1) % PALETTES.size()
+	var t = phase - floorf(phase)
 	var a: Dictionary = PALETTES[i]
 	var b: Dictionary = PALETTES[j]
 	var sky: Array = []
@@ -86,7 +86,7 @@ func _palette() -> Dictionary:
 
 
 func _draw() -> void:
-	var p := _palette()
+	var p = _palette()
 	_draw_sky(p)
 	_draw_stars(p)
 	_draw_meteors()
@@ -98,11 +98,11 @@ func _draw() -> void:
 
 func _draw_sky(p: Dictionary) -> void:
 	var sky: Array = p["sky"]
-	var cols := 16
+	var cols = 16
 	for i in cols:
-		var y0 := VIEW_H * float(i) / cols
-		var y1 := VIEW_H * float(i + 1) / cols + 1.0
-		var t := float(i) / (cols - 1)
+		var y0 = VIEW_H * float(i) / cols
+		var y1 = VIEW_H * float(i + 1) / cols + 1.0
+		var t = float(i) / (cols - 1)
 		var c: Color
 		if t < 0.55:
 			c = (sky[0] as Color).lerp(sky[1], t / 0.55)
@@ -116,32 +116,33 @@ func _draw_stars(p: Dictionary) -> void:
 	if amount <= 0.02:
 		return
 	for s in stars:
-		var tw := 0.5 + 0.5 * sin(time * s["sp"] + s["tw"])
+		var tw = 0.5 + 0.5 * sin(time * s["sp"] + s["tw"])
 		var a: float = amount * tw
 		draw_circle(Vector2(s["x"], s["y"]), s["r"], Color(1, 1, 1, a))
 	# ماه هلالی
-	var mx := VIEW_W * 0.78
-	var my := VIEW_H * 0.16
+	var mx = VIEW_W * 0.78
+	var my = VIEW_H * 0.16
 	_glow(Vector2(mx, my), 46.0, Color(1.0, 0.96, 0.84, 0.25))
 	draw_circle(Vector2(mx, my), 22.0, Color("fdf3d3"))
-	var sky_top: Color = (p["sky"] as Array)[0]
+	var sky_arr = p["sky"]
+	var sky_top: Color = sky_arr[0]
 	draw_circle(Vector2(mx - 9, my - 5), 19.0, sky_top)
 
 
 func _draw_meteors() -> void:
 	for m in meteors:
-		var dir := Vector2(m["vx"], m["vy"]) * 0.15
+		var dir = Vector2(m["vx"], m["vy"]) * 0.15
 		draw_line(Vector2(m["x"], m["y"]), Vector2(m["x"], m["y"]) - dir,
 			Color(1, 1, 1, clampf(m["life"], 0.0, 1.0)), 2.0)
 
 
 func _draw_clouds() -> void:
 	for c in clouds:
-		var cw := VIEW_W * 1.4
-		var x := fposmod(c["x"] - scroll * 0.1 * c["sp"], cw) - VIEW_W * 0.2
+		var cw = VIEW_W * 1.4
+		var x = fposmod(c["x"] - scroll * 0.1 * c["sp"], cw) - VIEW_W * 0.2
 		var y: float = c["y"] + sin(time * 0.5 + c["x"]) * 3.0
 		var s: float = c["s"]
-		var col := Color(1, 1, 1, 0.25)
+		var col = Color(1, 1, 1, 0.25)
 		draw_set_transform(Vector2(x, y), 0.0, Vector2(45.0 * s, 12.0 * s))
 		draw_circle(Vector2.ZERO, 1.0, col)
 		draw_set_transform(Vector2(30.0 * s, -8.0 * s), 0.0, Vector2(30.0 * s, 12.0 * s))
@@ -153,7 +154,7 @@ func _draw_clouds() -> void:
 
 func _draw_mountains(p: Dictionary) -> void:
 	var mounts: Array = p["mount"]
-	var layers := [
+	var layers = [
 		{"base": 0.66, "amp": 0.22, "sp": 0.15},
 		{"base": 0.78, "amp": 0.16, "sp": 0.35},
 		{"base": 0.90, "amp": 0.10, "sp": 0.70},
@@ -161,27 +162,27 @@ func _draw_mountains(p: Dictionary) -> void:
 	for li in 3:
 		var L: Dictionary = layers[li]
 		var map: Array = mountain_maps[li]
-		var n := map.size()
-		var seg := VIEW_W / float(n - 2)
-		var off := fposmod(scroll * L["sp"], seg * float(n - 1))
-		var pts := PackedVector2Array()
+		var n = map.size()
+		var seg = VIEW_W / float(n - 2)
+		var off = fposmod(scroll * L["sp"], seg * float(n - 1))
+		var pts = PackedVector2Array()
 		pts.append(Vector2(-seg - off, VIEW_H))
 		for rep in 3:
 			for i in n:
-				var x := rep * seg * float(n - 1) + i * seg - off
+				var x = rep * seg * float(n - 1) + i * seg - off
 				pts.append(Vector2(x, VIEW_H * L["base"] - map[i] * VIEW_H * L["amp"]))
 		pts.append(Vector2(VIEW_W + seg, VIEW_H))
 		draw_colored_polygon(pts, mounts[li])
 		# برف قله‌ها روی لایه‌ی دور
 		if li == 0:
-			var snow := Color(1, 1, 1, 0.5 + 0.4 * (1.0 - p["stars"]))
+			var snow = Color(1, 1, 1, 0.5 + 0.4 * (1.0 - p["stars"]))
 			for rep in 3:
 				for i in range(1, n - 1, 2):
 					if map[i] < 0.6:
 						continue
-					var x := rep * seg * float(n - 1) + i * seg - off
+					var x = rep * seg * float(n - 1) + i * seg - off
 					var y_top: float = VIEW_H * L["base"] - map[i] * VIEW_H * L["amp"]
-					var tri := PackedVector2Array([
+					var tri = PackedVector2Array([
 						Vector2(x, y_top),
 						Vector2(x - seg * 0.22, y_top + VIEW_H * L["amp"] * 0.12),
 						Vector2(x + seg * 0.22, y_top + VIEW_H * L["amp"] * 0.12),
@@ -191,32 +192,33 @@ func _draw_mountains(p: Dictionary) -> void:
 
 ## گنبد فیروزه‌ای و دو مناره — نماد معماری ایرانی، در دوردست
 func _draw_domes(p: Dictionary) -> void:
-	var spacing := VIEW_W * 1.6
-	var x0 := fposmod(-scroll * 0.25, spacing)
-	var cx := VIEW_W - x0 - spacing * 0.2
-	var base_y := VIEW_H * 0.82
-	var mount_near: Color = (p["mount"] as Array)[2]
+	var spacing = VIEW_W * 1.6
+	var x0 = fposmod(-scroll * 0.25, spacing)
+	var cx = VIEW_W - x0 - spacing * 0.2
+	var base_y = VIEW_H * 0.82
+	var mount_arr = p["mount"]
+	var mount_near: Color = mount_arr[2]
 	for cxx in [cx, cx + spacing]:
 		# بدنه‌ی مسجد
 		draw_rect(Rect2(cxx - 46, base_y - 34, 92, 34), Color(mount_near.r, mount_near.g, mount_near.b, 0.85))
 		# گنبد فیروزه‌ای
-		var dome := PackedVector2Array()
+		var dome = PackedVector2Array()
 		dome.append(Vector2(cxx - 34, base_y - 34))
-		var steps := 14
+		var steps = 14
 		for i in steps + 1:
-			var t := float(i) / steps
-			var ang := PI * t
+			var t = float(i) / steps
+			var ang = PI * t
 			# نیم‌بیضی کشیده با نوک تیز
-			var px := cxx - cos(ang) * 34.0
-			var py := base_y - 34.0 - sin(ang) * 54.0 - pow(sin(ang), 8.0) * 10.0
+			var px = cxx - cos(ang) * 34.0
+			var py = base_y - 34.0 - sin(ang) * 54.0 - pow(sin(ang), 8.0) * 10.0
 			dome.append(Vector2(px, py))
 		dome.append(Vector2(cxx + 34, base_y - 34))
-		var dome_col := Color("2aa5a0")
+		var dome_col = Color("2aa5a0")
 		dome_col.a = 0.95
 		draw_colored_polygon(dome, dome_col)
 		draw_line(Vector2(cxx - 30, base_y - 40), Vector2(cxx + 30, base_y - 40), Color("7ce8dd"), 2.0)
 		# سردر (طاق)
-		var arch := PackedVector2Array([
+		var arch = PackedVector2Array([
 			Vector2(cxx - 12, base_y),
 			Vector2(cxx - 12, base_y - 16),
 			Vector2(cxx, base_y - 26),
@@ -230,7 +232,7 @@ func _draw_domes(p: Dictionary) -> void:
 			draw_rect(Rect2(mx - 6, base_y - 50, 12, 3), Color("d4af6a"))
 			draw_rect(Rect2(mx - 6, base_y - 34, 12, 3), Color("d4af6a"))
 			# کلاهک فیروزه‌ای مناره
-			var cap := PackedVector2Array([
+			var cap = PackedVector2Array([
 				Vector2(mx - 6, base_y - 66),
 				Vector2(mx, base_y - 82),
 				Vector2(mx + 6, base_y - 66),
@@ -245,9 +247,9 @@ func _ground_y(x: float) -> float:
 
 func _draw_ground(p: Dictionary) -> void:
 	# تپه‌ی نزدیک
-	var pts := PackedVector2Array()
+	var pts = PackedVector2Array()
 	pts.append(Vector2(0, VIEW_H))
-	var x := 0.0
+	var x = 0.0
 	while x <= VIEW_W + 20.0:
 		pts.append(Vector2(x, _ground_y(x)))
 		x += 20.0
@@ -255,17 +257,17 @@ func _draw_ground(p: Dictionary) -> void:
 	draw_colored_polygon(pts, p["ground"])
 
 	# نخل‌ها و بوته‌ها (تکرارشونده با اسکرول)
-	var spacing := 260.0
-	var off_g := fposmod(scroll * 1.4, spacing)
-	var idx_base := int(scroll * 1.4 / spacing)
-	var i := -1
+	var spacing = 260.0
+	var off_g = fposmod(scroll * 1.4, spacing)
+	var idx_base = int(scroll * 1.4 / spacing)
+	var i = -1
 	while i < int(VIEW_W / spacing) + 2:
-		var gx := i * spacing - off_g
-		var r := RandomNumberGenerator.new()
+		var gx = i * spacing - off_g
+		var r = RandomNumberGenerator.new()
 		r.seed = absi((i + idx_base) * 7919 + 13)
 		gx += r.randf() * 40.0
-		var gy := _ground_y(gx)
-		var h := r.randf() * 14.0 + 26.0
+		var gy = _ground_y(gx)
+		var h = r.randf() * 14.0 + 26.0
 		if posmod(i + idx_base, 2) == 0:
 			_draw_palm(gx, gy, h, p)
 		else:
@@ -274,13 +276,13 @@ func _draw_ground(p: Dictionary) -> void:
 
 
 func _draw_palm(x: float, y: float, s: float, p: Dictionary) -> void:
-	var trunk_col := Color("2c2418") if (p["ground"] as Color).r > 0.15 else Color("0a0814")
+	var trunk_col = Color("2c2418") if (p["ground"] as Color).r > 0.15 else Color("0a0814")
 	draw_polyline(PackedVector2Array([Vector2(x, y), Vector2(x - 4, y - s * 0.6), Vector2(x - 2, y - s)]), trunk_col, 4.0)
-	var sway := sin(time * 1.5 + x) * 2.0
-	var a := -2.4
+	var sway = sin(time * 1.5 + x) * 2.0
+	var a = -2.4
 	while a <= -0.7:
-		var tip := Vector2(x - 2 + cos(a) * s * 0.75, y - s + sin(a) * s * 0.75 + 8)
-		var mid := Vector2(x - 2 + cos(a + sway * 0.05) * s * 0.5, y - s + sin(a) * s * 0.5)
+		var tip = Vector2(x - 2 + cos(a) * s * 0.75, y - s + sin(a) * s * 0.75 + 8)
+		var mid = Vector2(x - 2 + cos(a + sway * 0.05) * s * 0.5, y - s + sin(a) * s * 0.5)
 		draw_polyline(PackedVector2Array([Vector2(x - 2, y - s), mid, tip]), Color("123a2a"), 3.0)
 		a += 0.55
 
@@ -297,9 +299,9 @@ func _draw_bush(x: float, y: float) -> void:
 
 # دایره‌ی درخشان (هاله‌ی نور) با چند دایره‌ی هم‌مرکز
 func _glow(pos: Vector2, r: float, col: Color) -> void:
-	var rings := 4
+	var rings = 4
 	for i in rings:
-		var t := float(i + 1) / rings
-		var c := col
+		var t = float(i + 1) / rings
+		var c = col
 		c.a = col.a * (1.0 - t) * 0.6
 		draw_circle(pos, r * t, c)

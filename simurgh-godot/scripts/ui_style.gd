@@ -2,7 +2,7 @@ extends RefCounted
 ## ساخت استایل‌های ایرانی دکمه‌ها و پنل‌ها — کاملاً با کد، بدون فایل تم
 
 static func panel_style() -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
+	var s = StyleBoxFlat.new()
 	s.bg_color = Color(0.04, 0.035, 0.1, 0.88)
 	s.border_color = Color(1.0, 0.82, 0.4, 0.45)
 	s.set_border_width_all(1)
@@ -14,7 +14,7 @@ static func panel_style() -> StyleBoxFlat:
 
 
 static func hud_box_style() -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
+	var s = StyleBoxFlat.new()
 	s.bg_color = Color(0.03, 0.03, 0.09, 0.55)
 	s.border_color = Color(1.0, 0.82, 0.4, 0.35)
 	s.set_border_width_all(1)
@@ -26,7 +26,7 @@ static func hud_box_style() -> StyleBoxFlat:
 
 
 static func button_style(primary: bool) -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
+	var s = StyleBoxFlat.new()
 	if primary:
 		s.bg_color = Color("ffb057")
 		s.border_color = Color("ffd166")
