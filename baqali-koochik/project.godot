@@ -1,0 +1,39 @@
+; Engine configuration file.
+; پروژه‌ی «بقالی کوچیک» — قابل ایمپورت مستقیم در Godot 4.x
+
+config_version=5
+
+[application]
+
+config/name="بقالی کوچیک"
+config/description="بازی تایکون ۲بعدی ایرانی — از آبمیوه‌فروشی سرِ کوچه تا بقالی بزرگ! همه‌چیز با کد ساخته می‌شود."
+config/icon="res://icon.png"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+run/max_fps=60
+config/use_custom_user_dir=true
+config/custom_user_dir_name="baqali-koochik"
+
+[autoload]
+
+AssetLoader="*res://scripts/asset_loader.gd"
+GameData="*res://scripts/game_data.gd"
+GameState="*res://scripts/game_state.gd"
+
+[display]
+
+window/size/viewport_width=480
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.16, 0.11, 0.07, 1)
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+pointing/emulate_mouse_from_touch=true

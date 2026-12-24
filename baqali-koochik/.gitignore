@@ -1,0 +1,4 @@
+# فایل‌های کش گودوت
+.godot/
+*.translation
+export_presets.cfg
