@@ -24,22 +24,22 @@ var fireballs: Array = []
 var powerups: Array = []
 var boss: Node2D = null
 
-var score := 0
-var best := 0
-var wave := 0
-var wave_timer := 0.0
+var score = 0
+var best = 0
+var wave = 0
+var wave_timer = 0.0
 var spawn_queue: Array = []
-var combo := 0
-var combo_timer := 0.0
-var shake := 0.0
-var banner := ""
-var banner_time := 0.0
-var flash_alpha := 0.0
-var menu_time := 0.0
-var record_broken := false
-var rng := RandomNumberGenerator.new()
+var combo = 0
+var combo_timer = 0.0
+var shake = 0.0
+var banner = ""
+var banner_time = 0.0
+var flash_alpha = 0.0
+var menu_time = 0.0
+var record_broken = false
+var rng = RandomNumberGenerator.new()
 var camera: Camera2D
-var cam_shake := Vector2.ZERO
+var cam_shake = Vector2.ZERO
 
 # لایه‌های رابط کاربری
 var hud_layer: CanvasLayer
@@ -90,9 +90,9 @@ func _build_hud() -> void:
 	hud_root.add_theme_constant_override("separation", 5)
 	hud_layer.add_child(hud_root)
 
-	var row1 := HBoxContainer.new()
-	var row2 := HBoxContainer.new()
-	var row3 := HBoxContainer.new()
+	var row1 = HBoxContainer.new()
+	var row2 = HBoxContainer.new()
+	var row3 = HBoxContainer.new()
 	for row in [row1, row2, row3]:
 		row.add_theme_constant_override("separation", 6)
 		hud_root.add_child(row)
@@ -118,7 +118,7 @@ func _build_hud() -> void:
 
 
 func _hud_box(text: String) -> Label:
-	var l := Label.new()
+	var l = Label.new()
 	l.text = text
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -126,7 +126,7 @@ func _hud_box(text: String) -> Label:
 	l.add_theme_color_override("font_color", Color("ffe9c4"))
 	l.add_theme_color_override("font_shadow_color", Color(1.0, 0.7, 0.35, 0.6))
 	l.add_theme_constant_override("shadow_outline_size", 5)
-	var sb := UIStyle.hud_box_style()
+	var sb = UIStyle.hud_box_style()
 	l.add_theme_stylebox_override("normal", sb)
 	return l
 
@@ -142,13 +142,13 @@ func _build_overlay() -> void:
 
 
 func _panel() -> PanelContainer:
-	var p := PanelContainer.new()
+	var p = PanelContainer.new()
 	p.add_theme_stylebox_override("panel", UIStyle.panel_style())
 	return p
 
 
 func _title(text: String, size: int = 42) -> Label:
-	var l := Label.new()
+	var l = Label.new()
 	l.text = text
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.add_theme_font_size_override("font_size", size)
@@ -159,7 +159,7 @@ func _title(text: String, size: int = 42) -> Label:
 
 
 func _line(text: String, size: int, col: Color) -> Label:
-	var l := Label.new()
+	var l = Label.new()
 	l.text = text
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.add_theme_font_size_override("font_size", size)
@@ -169,12 +169,12 @@ func _line(text: String, size: int, col: Color) -> Label:
 
 
 func _button(text: String, primary: bool, cb: Callable) -> Button:
-	var b := Button.new()
+	var b = Button.new()
 	b.text = text
 	b.add_theme_font_size_override("font_size", 17)
 	b.add_theme_color_override("font_color", Color("1a1026") if primary else Color("ffd166"))
 	b.add_theme_stylebox_override("normal", UIStyle.button_style(primary))
-	var hover := UIStyle.button_style(primary)
+	var hover = UIStyle.button_style(primary)
 	hover.bg_color = Color("ffd166") if primary else Color(0.12, 0.1, 0.2, 0.8)
 	b.add_theme_stylebox_override("hover", hover)
 	b.add_theme_stylebox_override("pressed", hover)
@@ -208,8 +208,8 @@ func _show_menu() -> void:
 	if not is_instance_valid(player):
 		player = SimurghScript.new()
 		add_child(player)
-	var p := _panel()
-	var v := VBoxContainer.new()
+	var p = _panel()
+	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	p.add_child(v)
 	v.add_child(_title("سیمرغ افسانه‌ای"))
@@ -278,10 +278,10 @@ func _next_wave() -> void:
 	else:
 		boss = null
 		spawn_queue = []
-		var count := 5 + wave * 2
+		var count = 5 + wave * 2
 		for i in count:
-			var roll := rng.randf()
-			var type := "snake"
+			var roll = rng.randf()
+			var type = "snake"
 			if wave >= 2 and roll > 0.65:
 				type = "vulture"
 			if wave >= 3 and roll > 0.82:
@@ -309,13 +309,13 @@ func _show_game_over() -> void:
 	if is_instance_valid(boss):
 		boss.queue_free()
 	boss = null
-	var is_record := score > best
+	var is_record = score > best
 	if is_record:
 		best = score
 		_save_best()
 	_clear_overlay()
-	var p := _panel()
-	var v := VBoxContainer.new()
+	var p = _panel()
+	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	p.add_child(v)
 	v.add_child(_title("رکورد تازه!" if is_record else "پایان پرواز", 32))
@@ -330,8 +330,8 @@ func _show_game_over() -> void:
 func _pause_game() -> void:
 	state = State.PAUSED
 	_clear_overlay()
-	var p := _panel()
-	var v := VBoxContainer.new()
+	var p = _panel()
+	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	p.add_child(v)
 	v.add_child(_title("توقف", 32))
@@ -385,8 +385,8 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 
-var _m_held := false
-var _p_held := false
+var _m_held = false
+var _p_held = false
 
 
 func _update_game(delta: float) -> void:
@@ -420,7 +420,7 @@ func _update_game(delta: float) -> void:
 	wave_timer += delta
 	while spawn_queue.size() > 0 and spawn_queue[0]["t"] <= wave_timer:
 		var cfg: Dictionary = spawn_queue.pop_front()
-		var e := EnemiesScript.Enemy.new(VIEW_W, VIEW_H, cfg["type"], wave, self)
+		var e = EnemiesScript.Enemy.new(VIEW_W, VIEW_H, cfg["type"], wave, self)
 		enemies.append(e)
 		add_child(e)
 
@@ -442,7 +442,7 @@ func _update_game(delta: float) -> void:
 	if player.lives <= 0:
 		_show_game_over()
 		return
-	var wave_done := spawn_queue.is_empty() and enemies.is_empty() and (boss == null or not is_instance_valid(boss))
+	var wave_done = spawn_queue.is_empty() and enemies.is_empty() and (boss == null or not is_instance_valid(boss))
 	if wave_done:
 		score += 100
 		_next_wave()
@@ -458,7 +458,7 @@ func _update_game(delta: float) -> void:
 	camera.offset = cam_shake
 
 
-var _space_held := false
+var _space_held = false
 
 
 func _check_collisions() -> void:
@@ -466,7 +466,7 @@ func _check_collisions() -> void:
 	for a in arrows:
 		if a.dead:
 			continue
-		var hit := false
+		var hit = false
 		for e in enemies:
 			if not e.dead and _circles(a.position, a.r, e.position, e.r):
 				a.dead = true
@@ -476,7 +476,7 @@ func _check_collisions() -> void:
 					e.dead = true
 					combo += 1
 					combo_timer = 2.5
-					var mult := 1.0 + minf(combo - 1, 9) * 0.5
+					var mult = 1.0 + minf(combo - 1, 9) * 0.5
 					score += int(e.score * mult)
 					audio.explode()
 					shake = maxf(shake, 3.0)
@@ -501,7 +501,10 @@ func _check_collisions() -> void:
 				score += 1000 + wave * 100
 				burst_at(boss.position, Color("ffd166"), 40, 320.0)
 				_show_banner("اژدها شکست خورد! 🏆")
-				_spawn_powerup(boss.position.clamp(Vector2(30, 30), Vector2(VIEW_W - 30, VIEW_H - 30)), "life")
+				var pp = boss.position
+				pp.x = clampf(pp.x, 30.0, VIEW_W - 30.0)
+				pp.y = clampf(pp.y, 30.0, VIEW_H - 30.0)
+				_spawn_powerup(pp, "life")
 			else:
 				audio.hit()
 
@@ -572,32 +575,32 @@ func _on_player_shot(arrow: Node2D) -> void:
 
 
 func spawn_fireball(pos: Vector2, vel: Vector2) -> void:
-	var fb := EnemiesScript.Fireball.new(pos, vel)
+	var fb = EnemiesScript.Fireball.new(pos, vel)
 	fireballs.append(fb)
 	add_child(fb)
 
 
 func _spawn_powerup(pos: Vector2, type: String) -> void:
-	var p := EnemiesScript.PowerUp.new(pos, type)
+	var p = EnemiesScript.PowerUp.new(pos, type)
 	powerups.append(p)
 	add_child(p)
 
 
 func burst_at(pos: Vector2, col: Color, n: int, speed: float = 220.0) -> void:
 	for i in n:
-		var a := randf_range(0, TAU)
-		var s := randf_range(speed * 0.3, speed)
-		var spark := Spark.new(pos, Vector2(cos(a), sin(a)) * s, col)
+		var a = randf_range(0, TAU)
+		var s = randf_range(speed * 0.3, speed)
+		var spark = Spark.new(pos, Vector2(cos(a), sin(a)) * s, col)
 		add_child(spark)
 
 
 # ذره‌ی انفجار ساده
 class Spark extends Node2D:
-	var vel := Vector2.ZERO
-	var life := 0.6
-	var max_life := 0.6
-	var r := 3.0
-	var col := Color.WHITE
+	var vel = Vector2.ZERO
+	var life = 0.6
+	var max_life = 0.6
+	var r = 3.0
+	var col = Color.WHITE
 
 	func _init(pos: Vector2, p_vel: Vector2, p_col: Color) -> void:
 		position = pos
@@ -616,8 +619,8 @@ class Spark extends Node2D:
 		queue_redraw()
 
 	func _draw() -> void:
-		var c := col
-		var t := clampf(life / max_life, 0.0, 1.0)
+		var c = col
+		var t = clampf(life / max_life, 0.0, 1.0)
 		c.a = t
 		draw_circle(Vector2.ZERO, r * t + 0.5, c)
 
@@ -628,7 +631,7 @@ func _update_hud() -> void:
 	hud_score.text = "🏆 " + _fa(score)
 	hud_wave.text = "موج " + _fa(wave)
 	hud_best.text = "رکورد: " + _fa(maxi(best, score))
-	var hearts := ""
+	var hearts = ""
 	for i in clampi(player.lives, 0, 5):
 		hearts += "❤️"
 	hud_lives.text = hearts if hearts != "" else "—"
@@ -651,19 +654,19 @@ func _draw() -> void:
 
 	# نوار جان باس بالای صفحه
 	if boss != null and is_instance_valid(boss) and not boss.dead and boss.dying <= 0.0:
-		var bw := VIEW_W * 0.7
-		var bx := (VIEW_W - bw) / 2.0
+		var bw = VIEW_W * 0.7
+		var bx = (VIEW_W - bw) / 2.0
 		draw_rect(Rect2(bx, 14, bw, 12), Color(0, 0, 0, 0.55))
 		draw_rect(Rect2(bx + 2, 16, (bw - 4) * float(boss.hp) / boss.max_hp, 8), Color("d84343"))
 		draw_rect(Rect2(bx, 14, bw, 12), Color("ffd166"), false, 1.5)
 
 	# پیام میانه‌ی صفحه (موج، پاورآپ)
 	if banner_time > 0.0 and banner != "":
-		var a := clampf(banner_time / 0.5, 0.0, 1.0)
+		var a = clampf(banner_time / 0.5, 0.0, 1.0)
 		var font: Font = ThemeDB.fallback_font
-		var size := 26
-		var ts := font.get_string_size(banner, HORIZONTAL_ALIGNMENT_CENTER, -1, size)
-		var pos := Vector2((VIEW_W - ts.x) / 2.0, VIEW_H * 0.3)
+		var size = 26
+		var ts = font.get_string_size(banner, HORIZONTAL_ALIGNMENT_CENTER, -1, size)
+		var pos = Vector2((VIEW_W - ts.x) / 2.0, VIEW_H * 0.3)
 		draw_string(font, pos + Vector2(2, 2), banner, HORIZONTAL_ALIGNMENT_LEFT, -1.0, size, Color(0, 0, 0, 0.4 * a))
 		draw_string(font, pos, banner, HORIZONTAL_ALIGNMENT_LEFT, -1.0, size, Color(1.0, 0.82, 0.4, a))
 
@@ -676,24 +679,25 @@ func _draw() -> void:
 # ─── ذخیره‌ی رکورد و اعداد فارسی ───
 
 func _load_best() -> void:
-	var cfg := ConfigFile.new()
+	var cfg = ConfigFile.new()
 	if cfg.load("user://simurgh.cfg") == OK:
 		best = int(cfg.get_value("record", "best", 0))
 
 
 func _save_best() -> void:
-	var cfg := ConfigFile.new()
+	var cfg = ConfigFile.new()
 	cfg.set_value("record", "best", best)
 	cfg.save("user://simurgh.cfg")
 
 
 func _fa(n: int) -> String:
-	var fa := ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"]
-	var s := str(n)
-	var out := ""
+	var fa = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"]
+	var s = str(n)
+	var out = ""
 	for ch in s:
-		if ch >= "0" and ch <= "9":
-			out += fa[int(ch)]
+		var code = ch.unicode_at(0)
+		if code >= 48 and code <= 57:
+			out += fa[code - 48]
 		else:
 			out += ch
 	return out
